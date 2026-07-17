@@ -1,0 +1,9 @@
+# `allowBuilds` is honored by the customized pnpm in this repo's local toolchain.
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+# `onlyBuiltDependencies` is the standard field real pnpm uses (e.g. on Vercel),
+# so the native build scripts are approved there too.
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver

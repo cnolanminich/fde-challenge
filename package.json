@@ -9,24 +9,25 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "ai": "^6.0.171",
+    "@vercel/firewall": "^1.2.1",
+    "ai": "^6.0.228",
     "next": "16.2.4",
     "react": "19.2.5",
     "react-dom": "19.2.5"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^8.2.0",
+    "@antfu/eslint-config": "^8.3.0",
     "@eslint-react/eslint-plugin": "^3.0.0",
-    "@next/eslint-plugin-next": "^16.2.4",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@next/eslint-plugin-next": "^16.2.10",
+    "@tailwindcss/postcss": "^4.3.2",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.2.4",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "tailwindcss": "^4.3.2",
+    "typescript": "^5.9.3"
   }
 }
