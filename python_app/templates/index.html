@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Minimal essentials.">
+    <title>kw</title>
+    <link rel="stylesheet" href="/assets/app.css">
+    <script src="/assets/try-on.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="site-header">
+        <h1 translate="no">kw</h1>
+        <span>Spring 2026</span>
+      </header>
+
+      <main>
+        <section aria-labelledby="arrivals-title">
+          <div class="toolbar">
+            <h2 id="arrivals-title">New Arrivals</h2>
+            <div class="actions">
+              <label class="upload-button" for="photo-input">
+                <span id="upload-label">Try it on</span>
+                <input id="photo-input" type="file" accept="image/*">
+              </label>
+              <button id="sample-button" class="text-button" type="button">Use sample</button>
+              <button id="reset-button" class="text-button" type="button" hidden>Reset</button>
+            </div>
+          </div>
+
+          <p id="notice" class="notice" role="alert" hidden></p>
+
+          <ul class="product-grid" data-variant="{{ variant }}">
+            {% for product in products %}
+              {% set title = product.title.for_variant(variant) %}
+              <li class="product-card" data-product-id="{{ product.id }}">
+                <div class="image-frame">
+                  <img
+                    class="product-image"
+                    src="/images/{{ product.image.lstrip('/') }}"
+                    alt="{{ title }}"
+                    width="800"
+                    height="800"
+                    {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                  >
+                  <div class="card-status" hidden></div>
+                </div>
+                <div class="product-copy">
+                  <h3 title="{{ title }}">{{ title }}</h3>
+                  <p>${{ product.price }}</p>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

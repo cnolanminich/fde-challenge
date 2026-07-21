@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+.venv/
 /.pnp
 .pnp.*
 .yarn/*
@@ -12,6 +13,11 @@
 
 # testing
 /coverage
+.pytest_cache/
+
+# python
+__pycache__/
+*.py[cod]
 
 # next.js
 /.next/

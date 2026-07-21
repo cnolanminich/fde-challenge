@@ -11,6 +11,13 @@ pnpm dev
 
 Open http://localhost:3000.
 
+## Python version
+
+A Python-first implementation lives in [`python_app/`](python_app/README.md).
+It preserves the storefront, sticky copy experiment, and AI try-on flow while
+documenting where Python simplifies the app and where browser/platform features
+still make a small amount of JavaScript necessary.
+
 ## What the customer needs
 
 ### 1. The page is slow
