@@ -31,6 +31,11 @@ Vercel, OIDC is used automatically and Keychain access is skipped.
 `AI_IMAGE_MODEL` can override the default
 `google/gemini-3.1-flash-image-preview` model.
 
+Browser-facing images live in `public/` and are served by Vercel's CDN. The
+catalog and the copies of product images needed by the AI endpoint live in
+`resources/`, which remains inside the Python Function bundle. `vercel.json`
+keeps the app's `/images/*` URLs consistent with the local FastAPI mount.
+
 Run the tests with:
 
 ```bash

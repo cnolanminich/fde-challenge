@@ -74,7 +74,7 @@ class Product(BaseModel):
 
 
 class Catalog(BaseModel):
-    """Shape of ``public/data.json``."""
+    """Shape of ``resources/data.json``."""
 
     model_config = ConfigDict(frozen=True)
 
@@ -92,8 +92,13 @@ def _public_dir() -> Path:
 
 
 @cache
+def _resources_dir() -> Path:
+    return _app_dir() / "resources"
+
+
+@cache
 def _products() -> tuple[Product, ...]:
-    catalog_path = _public_dir() / "data.json"
+    catalog_path = _resources_dir() / "data.json"
     return Catalog.model_validate_json(
         catalog_path.read_text(encoding="utf-8")
     ).products
@@ -176,7 +181,10 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="kw", docs_url=None, redoc_url=None, lifespan=lifespan)
 app.mount("/assets", StaticFiles(directory=_app_dir() / "static"), name="assets")
-app.mount("/images", StaticFiles(directory=_public_dir()), name="images")
+if _public_dir().is_dir():
+    # Vercel extracts public/ into its CDN layer, so it is absent from the
+    # Python bundle. This mount preserves the same URLs under local uvicorn.
+    app.mount("/images", StaticFiles(directory=_public_dir()), name="images")
 
 
 def _client_key(request: Request) -> str:
@@ -259,7 +267,7 @@ async def _generate_try_on(
             "AI Gateway is not configured. Set AI_GATEWAY_API_KEY or VERCEL_OIDC_TOKEN."
         )
 
-    product_path = _public_dir() / product.image.lstrip("/")
+    product_path = _resources_dir() / product.image.lstrip("/")
     product_bytes = await asyncio.to_thread(product_path.read_bytes)
     product_type = mimetypes.guess_type(product_path.name)[0] or "image/jpeg"
     prompt = " ".join(

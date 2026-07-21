@@ -2,7 +2,7 @@
 name = "kw-python"
 version = "0.1.0"
 description = "Python-first version of the kw storefront"
-requires-python = ">=3.12"
+requires-python = "~=3.12.0"
 dependencies = [
   "ai[vercel]>=0.3.0",
   "fastapi==0.116.1",
